@@ -9,11 +9,12 @@ description: This skill should be used when a user asks AkGameStudio to plan, co
 
 ## 1. 确认仓库边界
 
-1. 定位包含 `studio.json`、`.studio/` 和本 Skill 的 AkGameStudio 根目录。
-2. 要求用户提供独立的 `productRepository`。缺少该路径时停在 `G0-intake` 并只询问这一阻塞项。
-3. 验证产品仓库存在并读取其 Git 状态、项目规则和必要入口文件。
-4. 将 AkGameStudio 视为规则与审计仓库；将产品仓库视为唯一实现仓库。
-5. 未获得针对产品仓库的明确授权，不创建 `.uproject`、游戏模块、后端服务、部署工程或产品资产。
+1. 将包含当前 `SKILL.md` 的目录记为 `skillRoot`。
+2. 定位包含 `studio.json` 和 `.studio/` 的 AkGameStudio 根目录：项目级安装时向上查找；用户级安装时读取用户提供的路径或环境变量 `AKGAMESTUDIO_ROOT`。缺少时停在 `G0-intake` 并询问该路径。
+3. 要求用户提供独立的 `productRepository`。缺少该路径时停在 `G0-intake` 并只询问这一阻塞项。
+4. 验证产品仓库存在并读取其 Git 状态、项目规则和必要入口文件。
+5. 将 AkGameStudio 视为规则与审计仓库；将产品仓库视为唯一实现仓库。
+6. 未获得针对产品仓库的明确授权，不创建 `.uproject`、游戏模块、后端服务、部署工程或产品资产。
 
 ## 2. 加载最小上下文
 
@@ -57,10 +58,12 @@ description: This skill should be used when a user asks AkGameStudio to plan, co
 3. 运行：
 
 ```powershell
-python .\.codebuddy\skills\akgamestudio-orchestrator\scripts\plan_task.py `
-  --studio-root . `
-  --request .\.studio\evidence\<task-id>\request.json `
-  --output .\.studio\evidence\<task-id>\plan.json
+$SkillRoot = "<当前 akgamestudio-orchestrator Skill 目录>"
+$StudioRoot = "<AkGameStudio 根目录>"
+python "$SkillRoot\scripts\plan_task.py" `
+  --studio-root "$StudioRoot" `
+  --request "$StudioRoot\.studio\evidence\<task-id>\request.json" `
+  --output "$StudioRoot\.studio\evidence\<task-id>\plan.json"
 ```
 
 4. 检查规划器是否提升风险。不得手动降低规划器给出的 `effective` 风险。

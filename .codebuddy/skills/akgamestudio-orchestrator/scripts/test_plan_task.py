@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,17 @@ from plan_task import build_plan
 class PlanTaskTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.studio_root = Path(__file__).resolve().parents[4]
+        configured_root = os.environ.get("AKGAMESTUDIO_ROOT")
+        if configured_root:
+            cls.studio_root = Path(configured_root).resolve()
+            return
+
+        for parent in Path(__file__).resolve().parents:
+            if (parent / "studio.json").is_file() and (parent / ".studio").is_dir():
+                cls.studio_root = parent
+                return
+
+        raise RuntimeError("Set AKGAMESTUDIO_ROOT to the AkGameStudio repository path.")
 
     def request(self, **overrides):
         request = {
