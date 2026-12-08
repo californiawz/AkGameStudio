@@ -1,0 +1,29 @@
+task_id: AKGS-0000
+source_revision: ""
+engine_version: ""
+created_at_utc: ""
+
+artifacts:
+  - platform: PC
+    path: ""
+    sha256: ""
+
+checks:
+  - gate: G3-unreal-build
+    command: ""
+    exit_code: null
+    report: ""
+    verdict: PENDING
+
+evidence:
+  logs: []
+  screenshots: []
+  videos: []
+  performance_reports: []
+  device_matrix: []
+
+known_risks: []
+rollback_procedure: ""
+verifiers: []
+human_approver: ""
+final_verdict: PENDING

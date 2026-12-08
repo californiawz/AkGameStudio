@@ -1,0 +1,38 @@
+id: AKGS-0000
+title: ""
+owner_human: ""
+state: intake
+risk_level: R1
+
+brief:
+  goal: ""
+  player_value: ""
+  out_of_scope: []
+  target_platforms: [PC]
+  acceptance_scenarios:
+    - given: ""
+      when: ""
+      then: ""
+  subjective_review:
+    - ""
+
+constraints:
+  engine_version: "UNDECIDED"
+  writable_paths: []
+  forbidden_paths: []
+  max_parallel_agents: 4
+  max_implementation_rounds: 3
+
+plan:
+  affected_modules: []
+  executor: ""
+  independent_verifiers: []
+  test_plan: []
+  rollback_plan: ""
+
+results:
+  source_revision: ""
+  evidence_manifest: ""
+  known_risks: []
+  verdict: PENDING
+  human_approver: ""

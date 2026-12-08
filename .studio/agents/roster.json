@@ -1,0 +1,59 @@
+{
+  "humanRoles": [
+    {"id": "human-executive-chef", "title": "主厨/工作室负责人", "authority": ["product_direction", "scope", "final_release"]},
+    {"id": "human-game-director", "title": "游戏总监", "authority": ["gameplay_quality", "creative_direction", "human_playtest"]},
+    {"id": "human-tech-lead", "title": "技术负责人", "authority": ["architecture", "security_boundary", "high_risk_merge"]},
+    {"id": "human-release-owner", "title": "发布负责人", "authority": ["release_candidate", "rollback", "incident_command"]}
+  ],
+  "agents": [
+    {
+      "id": "chief-of-staff",
+      "group": "orchestration",
+      "title": "总管 Agent",
+      "writesCode": false,
+      "responsibilities": ["intake", "routing", "dependency_control", "budget_control", "escalation", "evidence_summary"]
+    },
+    {
+      "id": "pm-product",
+      "group": "pm",
+      "title": "产品与玩法 PM",
+      "writesCode": false,
+      "responsibilities": ["player_value", "acceptance_scenarios", "scope_control", "human_review_points"]
+    },
+    {
+      "id": "pm-technical",
+      "group": "pm",
+      "title": "Unreal 技术 PM",
+      "writesCode": false,
+      "responsibilities": ["architecture_plan", "module_ownership", "build_plan", "rollback_plan"]
+    },
+    {
+      "id": "pm-content",
+      "group": "pm",
+      "title": "UGC 内容 PM",
+      "writesCode": false,
+      "responsibilities": ["content_schema", "asset_budget", "creator_workflow", "moderation_requirements"]
+    },
+    {"id": "exec-unreal-runtime", "group": "execution", "title": "Unreal Runtime 工程 Agent", "writesCode": true},
+    {"id": "exec-ugc-framework", "group": "execution", "title": "UGC Framework 工程 Agent", "writesCode": true},
+    {"id": "exec-creator-tools", "group": "execution", "title": "创作工具工程 Agent", "writesCode": true},
+    {"id": "exec-gameplay", "group": "execution", "title": "Gameplay 工程 Agent", "writesCode": true},
+    {"id": "exec-online", "group": "execution", "title": "在线服务集成 Agent", "writesCode": true},
+    {"id": "exec-mobile", "group": "execution", "title": "移动端优化 Agent", "writesCode": true},
+    {"id": "exec-build", "group": "execution", "title": "构建与发布工程 Agent", "writesCode": true},
+    {"id": "exec-content", "group": "execution", "title": "关卡与内容生产 Agent", "writesCode": true},
+    {"id": "verify-requirements", "group": "verification", "title": "需求保真校验 Agent", "writesCode": false},
+    {"id": "verify-build", "group": "verification", "title": "编译与自动化校验 Agent", "writesCode": false},
+    {"id": "verify-architecture", "group": "verification", "title": "架构与安全校验 Agent", "writesCode": false},
+    {"id": "verify-gameplay", "group": "verification", "title": "玩法行为校验 Agent", "writesCode": false},
+    {"id": "verify-platform", "group": "verification", "title": "PC/移动性能校验 Agent", "writesCode": false},
+    {"id": "verify-release", "group": "verification", "title": "发布证据校验 Agent", "writesCode": false}
+  ],
+  "routingRules": [
+    "No executor may approve its own task.",
+    "Every code task requires verify-build plus one domain verifier.",
+    "UGC sandbox changes require verify-architecture and human-tech-lead.",
+    "Player-visible changes require verify-gameplay and human playtest.",
+    "Cross-platform claims require separate PC and mobile evidence."
+  ]
+}

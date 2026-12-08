@@ -1,0 +1,57 @@
+$ErrorActionPreference = 'Stop'
+
+$root = Split-Path -Parent $PSScriptRoot
+$requiredFiles = @(
+    'README.md',
+    'studio.json',
+    '.studio/constitution.md',
+    '.studio/agents/roster.json',
+    '.studio/gates/gates.json',
+    '.studio/templates/task.yaml',
+    '.studio/templates/skill.md',
+    '.studio/templates/evidence-manifest.yaml',
+    'docs/platform-architecture.md',
+    'roadmap/first-90-days.md'
+)
+
+$missing = @()
+foreach ($relativePath in $requiredFiles) {
+    $absolutePath = Join-Path $root $relativePath
+    if (-not (Test-Path -LiteralPath $absolutePath -PathType Leaf)) {
+        $missing += $relativePath
+    }
+}
+
+if ($missing.Count -gt 0) {
+    throw "Missing required files: $($missing -join ', ')"
+}
+
+$studio = Get-Content -LiteralPath (Join-Path $root 'studio.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$roster = Get-Content -LiteralPath (Join-Path $root '.studio/agents/roster.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$gates = Get-Content -LiteralPath (Join-Path $root '.studio/gates/gates.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+
+if ($studio.studio.name -ne 'AkGameStudio') {
+    throw 'studio.json has an unexpected studio name.'
+}
+
+$agentIds = @($roster.agents | ForEach-Object { $_.id })
+if ($agentIds.Count -ne (@($agentIds | Select-Object -Unique)).Count) {
+    throw 'Agent IDs must be unique.'
+}
+
+$requiredAgentGroups = @('orchestration', 'pm', 'execution', 'verification')
+foreach ($group in $requiredAgentGroups) {
+    if (-not ($roster.agents | Where-Object { $_.group -eq $group })) {
+        throw "Missing agent group: $group"
+    }
+}
+
+$gateIds = @($gates.gates | ForEach-Object { $_.id })
+foreach ($requiredGate in @('G0-intake', 'G3-unreal-build', 'G4-ugc', 'G5-platform', 'G7-release')) {
+    if ($requiredGate -notin $gateIds) {
+        throw "Missing required gate: $requiredGate"
+    }
+}
+
+Write-Host 'AkGameStudio control layer validation: PASS'
+Write-Host "Agents: $($agentIds.Count); Gates: $($gateIds.Count); Engine version: UNDECIDED"

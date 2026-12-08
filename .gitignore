@@ -1,0 +1,40 @@
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# Unreal generated
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/Receipts/
+*.sln
+*.xcodeproj
+*.xcworkspace
+
+# Plugin generated
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# Packaged builds and reports
+PackagedBuilds/
+TestReports/
+Profiling/
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.p12
+*.keystore
+*.mobileprovision
+
+# OS
+.DS_Store
+Thumbs.db

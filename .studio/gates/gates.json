@@ -1,0 +1,48 @@
+{
+  "riskLevels": {
+    "R0": {"examples": ["docs", "tests", "internal_tools"], "humanApproval": false},
+    "R1": {"examples": ["isolated_gameplay", "ui", "content"], "humanApproval": false},
+    "R2": {"examples": ["core_loop", "networking", "performance", "cross_module_refactor"], "humanApproval": true},
+    "R3": {"examples": ["account", "payment", "save_migration", "ugc_sandbox", "economy", "production_release"], "humanApproval": true}
+  },
+  "gates": [
+    {
+      "id": "G0-intake",
+      "requires": ["goal", "playerValue", "outOfScope", "acceptanceScenarios", "riskLevel", "budget"]
+    },
+    {
+      "id": "G1-plan",
+      "requires": ["affectedModules", "implementationPlan", "testPlan", "rollbackPlan", "humanReviewPoints"]
+    },
+    {
+      "id": "G2-source",
+      "checks": ["format", "static_analysis", "forbidden_api_scan", "secret_scan", "module_boundary"]
+    },
+    {
+      "id": "G3-unreal-build",
+      "checks": ["ubt_compile", "automation_tests", "asset_validation", "cook", "package", "startup_smoke"]
+    },
+    {
+      "id": "G4-ugc",
+      "checks": ["manifest_schema", "dependency_allowlist", "api_allowlist", "asset_budget", "sandbox_execution", "content_policy_hook", "package_integrity"]
+    },
+    {
+      "id": "G5-platform",
+      "checks": ["pc_runtime", "mobile_real_device", "input_profiles", "safe_area", "memory_budget", "frame_time_budget", "thermal_session"]
+    },
+    {
+      "id": "G6-human-playtest",
+      "checks": ["fun", "clarity", "feel", "accessibility", "creator_usability"]
+    },
+    {
+      "id": "G7-release",
+      "requires": ["sourceRevision", "engineVersion", "artifactHashes", "testReport", "knownRisks", "rollbackProcedure", "namedApprover"]
+    }
+  ],
+  "policy": {
+    "failedGateBlocksPromotion": true,
+    "verbalClaimIsEvidence": false,
+    "editorSimulationCountsAsMobileEvidence": false,
+    "maxRetriesBeforeEscalation": 3
+  }
+}

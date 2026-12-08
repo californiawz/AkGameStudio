@@ -1,0 +1,39 @@
+{
+  "studio": {
+    "name": "AkGameStudio",
+    "mission": "Build a safe, extensible Unreal Engine UGC game platform for PC and mobile.",
+    "engine": "Unreal Engine",
+    "engineVersion": null,
+    "targets": ["PC", "Mobile"],
+    "productMode": "UGC Platform",
+    "northStarMetric": "weekly_verified_playable_increments"
+  },
+  "operatingLimits": {
+    "initialMaxParallelExecutors": 4,
+    "maxImplementationRoundsBeforeEscalation": 3,
+    "humanApprovalRequiredFor": [
+      "production_release",
+      "account_or_payment_change",
+      "save_schema_migration",
+      "ugc_sandbox_change",
+      "online_economy_change",
+      "security_boundary_change"
+    ]
+  },
+  "branches": {
+    "protected": ["main", "release/*"],
+    "agentDirectPush": false,
+    "requiredIndependentVerification": true
+  },
+  "taskStates": [
+    "intake",
+    "clarifying",
+    "planned",
+    "implementing",
+    "verifying",
+    "human_review",
+    "accepted",
+    "released",
+    "rejected"
+  ]
+}
