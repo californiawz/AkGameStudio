@@ -1,0 +1,25 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "AkGame Platform",
+  "Description": "Core runtime, UGC, creator, online and platform boundaries for AkGameStudio.",
+  "Category": "AkGameStudio",
+  "CreatedBy": "AkGameStudio",
+  "EnabledByDefault": true,
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "AkCore", "Type": "Runtime", "LoadingPhase": "PreDefault" },
+    { "Name": "AkUGCManifest", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "AkUGCRuntime", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "AkUGCValidation", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "AkCreator", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": ["Win64"], "TargetDenyList": ["Server"] },
+    { "Name": "AkOnline", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "AkPlatform", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "GameplayAbilities", "Enabled": true },
+    { "Name": "GameFeatures", "Enabled": true }
+  ]
+}
