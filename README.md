@@ -25,14 +25,53 @@ AkGameStudio 是一个服务于 Unreal UGC 游戏平台研发的 Game Agent Stud
 - `.codebuddy/skills/akgamestudio-orchestrator/`：可调用的任务接单、路由、闸门与证据编排 Skill。
 - `tools/Test-Studio.ps1`：Agent Studio 控制层结构自检。
 
-## 立即开始
+## 第一次使用
+
+### 1. 检查 Studio 配置
+
+在 `AkGameStudio` 目录运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\Test-Studio.ps1
 ```
 
-在 WorkBuddy/CodeBuddy 中使用项目 Skill 时，提供独立的产品仓库路径并提出游戏开发任务，例如“按 AkGameStudio 工作流，为 `E:\\AkStudio\\Product` 规划并实现竞技场计分”。Orchestrator 会完成风险提升、角色路由、闸门计划和证据要求；缺少产品仓库时停在接单阶段，不会在本仓库创建产品工程。
+看到 `AkGameStudio control layer validation: PASS` 说明角色、闸门和 Skill 配置完整。这条命令**只做检查**，不会启动 Agent、创建 Unreal 工程或修改产品代码。
 
-也可以先复制 `.codebuddy/skills/akgamestudio-orchestrator/assets/request.example.json`，再运行确定性规划器生成 `plan.json`。平台上下文固定为源码版 Unreal Engine `5.8.1-release`、Windows/Android/iOS、纯联机、PC 双创作器和自建后端。
+### 2. 确认 CodeBuddy 已识别 Skill
 
-第一阶段只编排一个垂直切片：创作者在 PC 创建小型玩法包，平台完成校验、发布、下载，并让 PC、Android 与 iOS 玩家进入同一玩法。
+在 CodeBuddy 中打开：
+
+```text
+设置 → Skills → Project Skills
+```
+
+确认列表中存在 `akgamestudio-orchestrator`。它的定义位于 `.codebuddy/skills/akgamestudio-orchestrator/`。
+
+### 3. 在 Agents 窗口下单
+
+准备一个与 AkGameStudio 分开的产品仓库，然后粘贴：
+
+```text
+请使用 akgamestudio-orchestrator。
+
+产品仓库：
+E:\AkStudio\Product
+
+任务：
+为 UGC 平台规划竞技场计分功能。
+
+验收：
+1. 击败玩家后由专用服务器增加一分。
+2. 达到目标分数后结束比赛。
+3. PC、Android、iOS 显示相同结果。
+
+本轮只生成计划，不修改产品代码。
+```
+
+Orchestrator 会给出风险等级、PM/执行/验证 Agent、质量闸门和证据要求。检查计划后，再回复：
+
+```text
+批准计划，开始执行；正式发布前停下来等我确认。
+```
+
+平台上下文默认为源码版 Unreal Engine `5.8.1-release`、Windows/Android/iOS、纯联机、PC 双创作器和自建后端。
