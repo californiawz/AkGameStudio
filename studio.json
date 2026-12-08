@@ -1,26 +1,26 @@
 {
   "studio": {
     "name": "AkGameStudio",
-    "mission": "Build a safe, extensible Unreal Engine UGC game platform for PC and mobile.",
+    "mission": "Operate a verified multi-agent game development studio for an Unreal Engine UGC platform.",
+    "productMode": "Game Agent Studio",
+    "northStarMetric": "weekly_verified_playable_increments"
+  },
+  "projectContext": {
     "engine": {
       "name": "Unreal Engine",
       "version": "5.8.1-release",
       "distribution": "Source",
-      "sourcePath": "E:\\AkStudio\\UnrealEngine",
-      "buildSettings": "V7",
-      "includeOrder": "Unreal5_8",
-      "verified": true
+      "sourcePath": "E:\\AkStudio\\UnrealEngine"
     },
     "targets": {
       "desktop": ["Windows"],
       "mobile": ["Android", "iOS"],
       "mobileTier": "M0"
     },
-    "productMode": "UGC Platform",
+    "platformType": "UGC Platform",
     "networkMode": "OnlineOnly",
     "creatorClients": ["InGameEditor", "StandaloneCreatorClient"],
-    "backend": "SelfHosted",
-    "northStarMetric": "weekly_verified_playable_increments"
+    "backend": "SelfHosted"
   },
   "operatingLimits": {
     "initialMaxParallelExecutors": 4,

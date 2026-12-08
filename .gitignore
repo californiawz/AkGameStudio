@@ -15,8 +15,6 @@ Intermediate/
 Saved/
 Build/Receipts/
 *.sln
-*.slnx
-.vsconfig
 *.xcodeproj
 *.xcworkspace
 

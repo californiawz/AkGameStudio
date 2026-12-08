@@ -1,6 +1,6 @@
 # AkGameStudio
 
-AkGameStudio 是基于源码版 Unreal Engine `5.8.1-release`、面向 Windows、Android 与 iOS 的纯联机 UGC 游戏平台。仓库同时包含工作室控制层与可编译 Unreal C++ 工程骨架。
+AkGameStudio 是一个服务于 Unreal UGC 游戏平台研发的 Game Agent Studio。它只负责定义 Agent 编制、协作协议、质量闸门、Skill、证据标准和实施路线，不包含也不代替实际 Unreal 项目。
 
 ## 工作原则
 
@@ -18,37 +18,18 @@ AkGameStudio 是基于源码版 Unreal Engine `5.8.1-release`、面向 Windows�
 - `.studio/agents/roster.json`：总管、PM、执行与校验 Agent 编制。
 - `.studio/gates/gates.json`：质量闸门和风险放行规则。
 - `.studio/templates/`：任务、Skill 与证据模板。
-- `docs/platform-architecture.md`：UGC 平台目标架构。
-- `docs/backend-boundaries.md`：自建后端权威边界。
-- `docs/decisions/`：已批准的架构决策记录。
-- `roadmap/first-90-days.md`：首个 90 天落地路线。
-- `Unreal/`：UE `5.8.1` 项目、Targets 与插件模块。
-- `tools/Test-Studio.ps1`：控制层结构自检。
-- `tools/Test-UnrealEnvironment.ps1`：源码引擎与项目环境自检。
-- `tools/Generate-UnrealProjectFiles.ps1`：生成 IDE 工程文件。
-- `tools/Build-Unreal.ps1`：统一构建入口。
+- `docs/platform-architecture.md`：供 Agent 使用的 UGC 平台目标架构上下文。
+- `docs/backend-boundaries.md`：供 Agent 使用的自建后端权威边界。
+- `docs/decisions/`：已确认的产品与技术上下文。
+- `roadmap/first-90-days.md`：Game Agent Studio 首个 90 天落地路线。
+- `tools/Test-Studio.ps1`：Agent Studio 控制层结构自检。
 
 ## 立即开始
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\Test-Studio.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\Test-UnrealEnvironment.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\Generate-UnrealProjectFiles.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Editor -Platform Win64 -Configuration Development
 ```
 
-其他 Targets：
+调用工作室时，先用 `.studio/templates/task.yaml` 建立任务，再由总管 Agent 分配 PM、执行和独立验证 Agent。平台上下文固定为源码版 Unreal Engine `5.8.1-release`、Windows/Android/iOS、纯联机、PC 双创作器和自建后端。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Client -Platform Win64
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Server -Platform Win64
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Creator -Platform Win64
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Client -Platform Android
-powershell -ExecutionPolicy Bypass -File .\tools\Build-Unreal.ps1 -Target Client -Platform IOS
-```
-
-Android 构建依赖已锁定的 AutoSDK/NDK/JDK 与签名环境；iOS 最终制品需要 macOS/Xcode 构建节点和签名材料。
-
-第一阶段只做一个垂直切片：创作者在 PC 创建一个小型玩法包，平台完成校验、发布、下载，并让 PC、Android 与 iOS 玩家进入同一玩法。先证明完整闭环，再扩展类型和生产规模。
-
-仍需产品负责人确定首个竞技场玩法 Brief、单局人数、服务器区域与成本上限，以及真实最低设备清单。
+第一阶段只编排一个垂直切片：创作者在 PC 创建小型玩法包，平台完成校验、发布、下载，并让 PC、Android 与 iOS 玩家进入同一玩法。Game Agent Studio 为该工作提供任务和验证协议，但不在本仓库创建产品工程。

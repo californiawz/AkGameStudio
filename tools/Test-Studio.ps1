@@ -13,17 +13,7 @@ $requiredFiles = @(
     'docs/platform-architecture.md',
     'docs/decisions/ADR-0001-platform-baseline.md',
     'docs/backend-boundaries.md',
-    'roadmap/first-90-days.md',
-    'Unreal/AkGameStudio.uproject',
-    'Unreal/Source/AkGameStudio.Target.cs',
-    'Unreal/Source/AkGameStudioEditor.Target.cs',
-    'Unreal/Source/AkGameStudioClient.Target.cs',
-    'Unreal/Source/AkGameStudioServer.Target.cs',
-    'Unreal/Source/AkCreatorClient.Target.cs',
-    'Unreal/Plugins/AkGame/AkGame.uplugin',
-    'tools/Test-UnrealEnvironment.ps1',
-    'tools/Generate-UnrealProjectFiles.ps1',
-    'tools/Build-Unreal.ps1'
+    'roadmap/first-90-days.md'
 )
 
 $missing = @()
@@ -65,21 +55,15 @@ foreach ($requiredGate in @('G0-intake', 'G3-unreal-build', 'G4-ugc', 'G5-platfo
     }
 }
 
-if ($studio.studio.engine.version -ne '5.8.1-release' -or -not $studio.studio.engine.verified) {
-    throw 'The verified Unreal Engine baseline is missing or unexpected.'
+if ($studio.studio.productMode -ne 'Game Agent Studio') {
+    throw 'studio.json is not configured as a Game Agent Studio.'
 }
-
-$uproject = Get-Content -LiteralPath (Join-Path $root 'Unreal/AkGameStudio.uproject') -Raw -Encoding UTF8 | ConvertFrom-Json
-$plugin = Get-Content -LiteralPath (Join-Path $root 'Unreal/Plugins/AkGame/AkGame.uplugin') -Raw -Encoding UTF8 | ConvertFrom-Json
-$moduleNames = @($plugin.Modules | ForEach-Object { $_.Name })
-foreach ($requiredModule in @('AkCore', 'AkUGCManifest', 'AkUGCRuntime', 'AkUGCValidation', 'AkCreator', 'AkOnline', 'AkPlatform')) {
-    if ($requiredModule -notin $moduleNames) {
-        throw "Missing Unreal plugin module: $requiredModule"
-    }
+if ($studio.projectContext.engine.version -ne '5.8.1-release') {
+    throw 'The Unreal Engine project context is missing or unexpected.'
 }
-if ($uproject.Plugins.Name -notcontains 'AkGame') {
-    throw 'AkGame plugin is not enabled in the Unreal project.'
+if ($studio.projectContext.targets.mobile -notcontains 'Android' -or $studio.projectContext.targets.mobile -notcontains 'iOS') {
+    throw 'Android and iOS must both be present in the target project context.'
 }
 
 Write-Host 'AkGameStudio control layer validation: PASS'
-Write-Host "Agents: $($agentIds.Count); Gates: $($gateIds.Count); Engine version: $($studio.studio.engine.version)"
+Write-Host "Agents: $($agentIds.Count); Gates: $($gateIds.Count); Context engine: $($studio.projectContext.engine.version)"
