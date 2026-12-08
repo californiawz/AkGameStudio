@@ -1,0 +1,20 @@
+{
+  "id": "AKGS-0001",
+  "title": "竞技场计分与胜负",
+  "goal": "由专用服务器维护得分并在达到目标分数时结束比赛",
+  "playerValue": "所有平台玩家看到一致且可信的比赛结果",
+  "productRepository": "E:\\AkStudio\\ProductRepository",
+  "riskLevel": "R1",
+  "categories": ["gameplay", "online"],
+  "targetPlatforms": ["PC", "Android", "iOS"],
+  "acceptanceScenarios": [
+    {
+      "given": "四名玩家位于同一场对局",
+      "when": "任意玩家达到目标分数",
+      "then": "专用服务器宣布胜者并结束对局"
+    }
+  ],
+  "outOfScope": ["资产交易", "移动端创作"],
+  "maxParallelAgents": 4,
+  "release": false
+}

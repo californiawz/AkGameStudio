@@ -13,7 +13,12 @@ $requiredFiles = @(
     'docs/platform-architecture.md',
     'docs/decisions/ADR-0001-platform-baseline.md',
     'docs/backend-boundaries.md',
-    'roadmap/first-90-days.md'
+    'roadmap/first-90-days.md',
+    '.workbuddy/skills/akgamestudio-orchestrator/SKILL.md',
+    '.workbuddy/skills/akgamestudio-orchestrator/scripts/plan_task.py',
+    '.workbuddy/skills/akgamestudio-orchestrator/scripts/test_plan_task.py',
+    '.workbuddy/skills/akgamestudio-orchestrator/references/routing.md',
+    '.workbuddy/skills/akgamestudio-orchestrator/assets/request.example.json'
 )
 
 $missing = @()
@@ -63,6 +68,15 @@ if ($studio.projectContext.engine.version -ne '5.8.1-release') {
 }
 if ($studio.projectContext.targets.mobile -notcontains 'Android' -or $studio.projectContext.targets.mobile -notcontains 'iOS') {
     throw 'Android and iOS must both be present in the target project context.'
+}
+
+$skillPath = Join-Path $root '.workbuddy/skills/akgamestudio-orchestrator/SKILL.md'
+$skillContent = Get-Content -LiteralPath $skillPath -Raw -Encoding UTF8
+if ($skillContent -match '\[TODO') {
+    throw 'The Orchestrator Skill still contains TODO placeholders.'
+}
+if ($skillContent -notmatch '(?m)^name: akgamestudio-orchestrator\r?$') {
+    throw 'The Orchestrator Skill metadata is missing or unexpected.'
 }
 
 Write-Host 'AkGameStudio control layer validation: PASS'
