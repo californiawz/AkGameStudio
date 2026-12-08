@@ -57,7 +57,7 @@ description: This skill should be used when a user asks AkGameStudio to plan, co
 3. 运行：
 
 ```powershell
-python .\.workbuddy\skills\akgamestudio-orchestrator\scripts\plan_task.py `
+python .\.codebuddy\skills\akgamestudio-orchestrator\scripts\plan_task.py `
   --studio-root . `
   --request .\.studio\evidence\<task-id>\request.json `
   --output .\.studio\evidence\<task-id>\plan.json

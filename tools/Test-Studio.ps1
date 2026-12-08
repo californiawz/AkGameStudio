@@ -14,11 +14,11 @@ $requiredFiles = @(
     'docs/decisions/ADR-0001-platform-baseline.md',
     'docs/backend-boundaries.md',
     'roadmap/first-90-days.md',
-    '.workbuddy/skills/akgamestudio-orchestrator/SKILL.md',
-    '.workbuddy/skills/akgamestudio-orchestrator/scripts/plan_task.py',
-    '.workbuddy/skills/akgamestudio-orchestrator/scripts/test_plan_task.py',
-    '.workbuddy/skills/akgamestudio-orchestrator/references/routing.md',
-    '.workbuddy/skills/akgamestudio-orchestrator/assets/request.example.json'
+    '.codebuddy/skills/akgamestudio-orchestrator/SKILL.md',
+    '.codebuddy/skills/akgamestudio-orchestrator/scripts/plan_task.py',
+    '.codebuddy/skills/akgamestudio-orchestrator/scripts/test_plan_task.py',
+    '.codebuddy/skills/akgamestudio-orchestrator/references/routing.md',
+    '.codebuddy/skills/akgamestudio-orchestrator/assets/request.example.json'
 )
 
 $missing = @()
@@ -70,7 +70,7 @@ if ($studio.projectContext.targets.mobile -notcontains 'Android' -or $studio.pro
     throw 'Android and iOS must both be present in the target project context.'
 }
 
-$skillPath = Join-Path $root '.workbuddy/skills/akgamestudio-orchestrator/SKILL.md'
+$skillPath = Join-Path $root '.codebuddy/skills/akgamestudio-orchestrator/SKILL.md'
 $skillContent = Get-Content -LiteralPath $skillPath -Raw -Encoding UTF8
 if ($skillContent -match '\[TODO') {
     throw 'The Orchestrator Skill still contains TODO placeholders.'

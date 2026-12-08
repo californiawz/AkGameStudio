@@ -47,7 +47,7 @@
 复制 `assets/request.example.json` 创建请求。调用：
 
 ```powershell
-python .\.workbuddy\skills\akgamestudio-orchestrator\scripts\plan_task.py `
+python .\.codebuddy\skills\akgamestudio-orchestrator\scripts\plan_task.py `
   --studio-root . `
   --request <request.json> `
   --output <plan.json>
